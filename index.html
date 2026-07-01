@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ماركت شهيب | اشترِ أكثر ووفر أكثر</title>
+<meta name="description" content="ماركت شهيب - السوق الكبير في المنزلة، ميدان المحطة. خضار وفاكهة طازجة، لحوم، ألبان، بقالة وتوصيل سريع لباب بيتك.">
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Google Fonts: Lalezar (display) + Cairo (body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          marigold: { DEFAULT:'#F5B515', light:'#FCD972', dark:'#D99A05' },
+          tomato:   { DEFAULT:'#E1432B', dark:'#B82E1A' },
+          teal:     { DEFAULT:'#0E5C56', dark:'#093F3B', light:'#157A72' },
+          pinkacc:  { DEFAULT:'#F2598B', light:'#F893B3' },
+          cream:    '#FFFBF1',
+          ink:      '#221C14'
+        },
+        fontFamily: {
+          display: ['Lalezar','cursive'],
+          body: ['Cairo','sans-serif']
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root{
+    --marigold:#F5B515; --tomato:#E1432B; --teal:#0E5C56; --pinkacc:#F2598B; --cream:#FFFBF1; --ink:#221C14;
+  }
+  *{ scroll-behavior:smooth; }
+  body{ font-family:'Cairo',sans-serif; background:var(--cream); color:var(--ink); }
+  .font-display{ font-family:'Lalezar','Cairo',cursive; letter-spacing:.5px; }
+
+  /* Awning stripe motif — signature texture echoing Egyptian souk awnings */
+  .awning-stripes{
+    background-image: repeating-linear-gradient(115deg, var(--tomato) 0 26px, #fff 26px 52px);
+  }
+  .awning-stripes-soft{
+    background-image: repeating-linear-gradient(115deg, rgba(225,67,43,.08) 0 22px, transparent 22px 44px);
+  }
+
+  /* Ribbon / flag cut shape — taken from the cart-flag in the brand mark */
+  .ribbon{
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+  }
+  .price-tag{
+    clip-path: polygon(18% 0%, 100% 0%, 100% 100%, 18% 100%, 0% 50%);
+  }
+
+  .scrollbar-none::-webkit-scrollbar{ display:none; }
+  .scrollbar-none{ -ms-overflow-style:none; scrollbar-width:none; }
+
+  .card-lift{ transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+  .card-lift:hover{ transform: translateY(-8px); box-shadow: 0 22px 40px -16px rgba(14,92,86,.35); }
+
+  .torn-edge{
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='14' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14 L0 4 L5 8 L10 2 L15 9 L20 3 L25 10 L30 1 L35 7 L40 4 L45 11 L50 2 L55 8 L60 3 L65 10 L70 1 L75 9 L80 2 L85 8 L90 4 L95 10 L100 0 L100 14 Z' fill='black'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='14' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14 L0 4 L5 8 L10 2 L15 9 L20 3 L25 10 L30 1 L35 7 L40 4 L45 11 L50 2 L55 8 L60 3 L65 10 L70 1 L75 9 L80 2 L85 8 L90 4 L95 10 L100 0 L100 14 Z' fill='black'/%3E%3C/svg%3E");
+    -webkit-mask-size: 100% 100%; mask-size:100% 100%;
+  }
+
+  @keyframes float-y{ 0%,100%{ transform:translateY(0)} 50%{ transform:translateY(-14px)} }
+  .float-y{ animation: float-y 4.5s ease-in-out infinite; }
+
+  @keyframes pulse-ring{ 0%{ box-shadow:0 0 0 0 rgba(225,67,43,.55);} 70%{ box-shadow:0 0 0 14px rgba(225,67,43,0);} 100%{ box-shadow:0 0 0 0 rgba(225,67,43,0);} }
+  .pulse-ring{ animation: pulse-ring 2.2s infinite; }
+
+  .cart-bounce{ animation: bounce-cart .5s ease; }
+  @keyframes bounce-cart{ 0%{transform:scale(1)} 30%{transform:scale(1.35)} 60%{transform:scale(.92)} 100%{transform:scale(1)} }
+
+  .reveal{ opacity:0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  .marquee-track{ animation: marquee 22s linear infinite; }
+  @keyframes marquee{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+
+  input:focus{ outline:none; }
+
+  /* line clamp util */
+  .clamp-1{ display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; }
+  .clamp-2{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+</style>
+</head>
+
+<body class="bg-cream text-ink antialiased">
+
+<!-- ============ TOP UTILITY STRIP ============ -->
+<div class="bg-teal text-cream text-xs sm:text-sm">
+  <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
+    <p class="font-semibold whitespace-nowrap">📍 المنزلة، ميدان المحطة</p>
+    <div class="hidden sm:flex items-center gap-6">
+      <a href="tel:0503603200" class="hover:text-marigold transition flex items-center gap-1">☎️ 0503603200</a>
+      <span>توصيل خلال 45 دقيقة</span>
+    </div>
+    <a href="#" class="hover:text-marigold transition">تابعنا 📱</a>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header id="siteHeader" class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b-4 border-marigold transition-shadow">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex items-center justify-between h-20 gap-4">
+
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-2 shrink-0">
+        <span class="relative flex items-center justify-center w-12 h-12 rounded-full bg-marigold ribbon">
+        </span>
+        <span class="font-display text-3xl sm:text-4xl text-teal -mr-1">ماركت <span class="text-tomato">شهيب</span></span>
+      </a>
+
+      <!-- Search (desktop) -->
+      <div class="hidden md:flex flex-1 max-w-xl relative">
+        <input id="searchInput" type="text" placeholder="ابحث عن منتج... طماطم، فراخ، لبن..."
+          class="w-full rounded-full border-2 border-teal/15 bg-white px-5 py-3 text-sm focus:border-tomato transition placeholder:text-ink/40">
+        <button onclick="performSearch()" class="absolute left-1.5 top-1.5 bottom-1.5 px-4 rounded-full bg-tomato text-white text-sm font-bold hover:bg-tomato-dark transition">بحث</button>
+        <div id="searchResults" class="hidden absolute top-[110%] right-0 left-0 bg-white rounded-2xl shadow-2xl border border-teal/10 p-2 max-h-80 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <button onclick="toggleMobileSearch()" class="md:hidden p-2 rounded-full hover:bg-marigold/20 transition" aria-label="بحث">
+          <svg class="w-6 h-6 text-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+
+        <button onclick="openCart()" class="relative p-2 rounded-full hover:bg-marigold/20 transition group" aria-label="السلة">
+          <svg class="w-7 h-7 text-teal group-hover:text-tomato transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          <span id="cartCount" class="absolute -top-1 -left-1 bg-tomato text-white text-[11px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-full hover:bg-marigold/20 transition" aria-label="القائمة">
+          <svg class="w-7 h-7 text-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile search bar -->
+    <div id="mobileSearchWrap" class="hidden pb-4 md:hidden relative">
+      <input id="searchInputMobile" type="text" placeholder="ابحث عن منتج..."
+        class="w-full rounded-full border-2 border-teal/15 bg-white px-5 py-3 text-sm focus:border-tomato transition">
+      <button onclick="performSearch(true)" class="absolute left-1.5 top-1.5 bottom-1.5 px-4 rounded-full bg-tomato text-white text-sm font-bold">بحث</button>
+    </div>
+
+    <!-- Desktop nav -->
+    <nav class="hidden lg:flex items-center gap-8 h-14 border-t border-teal/10 text-[15px] font-bold text-teal">
+      <a href="#categories" class="hover:text-tomato transition">الأقسام</a>
+      <a href="#offers" class="hover:text-tomato transition">عروض الأسبوع</a>
+      <a href="#bestsellers" class="hover:text-tomato transition">الأكثر مبيعًا</a>
+      <a href="#about" class="hover:text-tomato transition">من نحن</a>
+      <a href="#delivery" class="hover:text-tomato transition">التوصيل</a>
+      <a href="#testimonials" class="hover:text-tomato transition">آراء عملائنا</a>
+      <a href="#footer" class="hover:text-tomato transition">تواصل معنا</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile menu drawer -->
+<div id="mobileMenuOverlay" class="hidden fixed inset-0 bg-black/50 z-50" onclick="toggleMobileMenu()"></div>
+<div id="mobileMenu" class="fixed top-0 right-0 h-full w-80 max-w-[85%] bg-cream z-50 translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+  <div class="flex items-center justify-between p-5 border-b-2 border-marigold">
+    <span class="font-display text-2xl text-teal">القائمة</span>
+    <button onclick="toggleMobileMenu()" class="p-2 rounded-full hover:bg-marigold/20">
+      <svg class="w-6 h-6 text-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <nav class="flex flex-col p-5 gap-1 text-lg font-bold text-teal">
+    <a href="#categories" onclick="toggleMobileMenu()" class="py-3 border-b border-teal/10 hover:text-tomato">الأقسام</a>
+    <a href="#offers" onclick="toggleMobileMenu()" class="py-3 border-b border-teal/10 hover:text-tomato">عروض الأسبوع</a>
+    <a href="#bestsellers" onclick="toggleMobileMenu()" class="py-3 border-b border-teal/10 hover:text-tomato">الأكثر مبيعًا</a>
+    <a href="#about" onclick="toggleMobileMenu()" class="py-3 border-b border-teal/10 hover:text-tomato">من نحن</a>
+    <a href="#delivery" onclick="toggleMobileMenu()" class="py-3 border-b border-teal/10 hover:text-tomato">التوصيل</a>
+    <a href="#testimonials" onclick="toggleMobileMenu()" class="py-3 border-b border-teal/10 hover:text-tomato">آراء عملائنا</a>
+    <a href="#footer" onclick="toggleMobileMenu()" class="py-3 hover:text-tomato">تواصل معنا</a>
+  </nav>
+  <div class="mt-auto p-5 bg-teal text-cream text-sm">
+    <p class="font-bold mb-1">📍 المنزلة، ميدان المحطة</p>
+    <p>☎️ 0503603200</p>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="hero" class="relative overflow-hidden bg-marigold">
+  <div class="absolute inset-0 awning-stripes opacity-[0.07]"></div>
+  <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-pinkacc/20 blur-3xl"></div>
+  <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-teal/10 blur-3xl"></div>
+
+  <div class="max-w-7xl mx-auto px-4 pt-14 pb-20 sm:pt-20 sm:pb-28 grid lg:grid-cols-2 gap-12 items-center relative">
+    <div class="text-center lg:text-right reveal in">
+      <span class="inline-block bg-teal text-cream text-sm font-bold px-4 py-1.5 rounded-full mb-5">🛒 سوق المنزلة الأول</span>
+      <h1 class="font-display text-5xl sm:text-6xl md:text-7xl leading-[1.15] text-teal">
+        اشترِ أكثر<br><span class="text-tomato">ووفر أكثر</span>
+      </h1>
+      <p class="mt-6 text-lg sm:text-xl text-ink/80 max-w-xl mx-auto lg:mx-0 font-semibold">
+        خضار وفاكهة طازجة كل يوم، لحوم ودواجن مختارة بعناية، ومنتجات بقالة بأسعار تفرح القلب — كله تحت سقف واحد في ميدان المحطة.
+      </p>
+      <div class="mt-9 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+        <a href="#bestsellers" class="bg-tomato hover:bg-tomato-dark text-white font-extrabold text-lg px-9 py-4 rounded-2xl shadow-xl shadow-tomato/30 transition hover:-translate-y-1 text-center">تسوق الآن</a>
+        <a href="#offers" class="bg-teal hover:bg-teal-dark text-cream font-extrabold text-lg px-9 py-4 rounded-2xl shadow-xl shadow-teal/20 transition hover:-translate-y-1 text-center">شاهد العروض</a>
+      </div>
+      <div class="mt-10 flex items-center justify-center lg:justify-start gap-8 text-teal">
+        <div class="text-center">
+          <p class="font-display text-3xl">+5000</p>
+          <p class="text-xs font-bold text-ink/60">عميل سعيد</p>
+        </div>
+        <div class="w-px h-10 bg-teal/20"></div>
+        <div class="text-center">
+          <p class="font-display text-3xl">+450</p>
+          <p class="text-xs font-bold text-ink/60">منتج متوفر</p>
+        </div>
+        <div class="w-px h-10 bg-teal/20"></div>
+        <div class="text-center">
+          <p class="font-display text-3xl">45 د</p>
+          <p class="text-xs font-bold text-ink/60">متوسط التوصيل</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative flex justify-center">
+      <div class="relative w-[300px] h-[300px] sm:w-[420px] sm:h-[420px] rounded-full bg-cream border-[10px] border-teal/10 shadow-2xl overflow-hidden float-y">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop" alt="سلة خضار وفاكهة طازجة" class="w-full h-full object-cover">
+      </div>
+      <div class="absolute -bottom-2 -right-2 sm:right-4 bg-white rounded-2xl shadow-2xl p-4 flex items-center gap-3 border-2 border-marigold">
+        <div class="w-12 h-12 rounded-full bg-teal/10 flex items-center justify-center text-2xl">🤝</div>
+        <div>
+          <p class="font-extrabold text-teal text-sm">ثقة عملائنا</p>
+          <p class="text-xs text-ink/60">جودة وضمان دايمًا</p>
+        </div>
+      </div>
+      <div class="hidden sm:flex absolute -top-4 -left-4 bg-tomato text-white rounded-full w-24 h-24 price-tag items-center justify-center font-display text-xl text-center leading-tight rotate-[-12deg] shadow-xl">
+        خصم<br>حتى 25%
+      </div>
+    </div>
+  </div>
+
+  <div class="h-3 awning-stripes"></div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section id="categories" class="py-20 bg-cream">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-12 reveal">
+      <span class="text-tomato font-extrabold">أقسامنا</span>
+      <h2 class="font-display text-4xl sm:text-5xl text-teal mt-2">كل احتياجات بيتك في مكان واحد</h2>
+    </div>
+
+    <div id="categoryGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5"></div>
+  </div>
+</section>
+
+<!-- ============ WEEKLY OFFERS ============ -->
+<section id="offers" class="py-20 bg-teal relative overflow-hidden">
+  <div class="absolute inset-0 awning-stripes opacity-[0.06]"></div>
+  <div class="max-w-7xl mx-auto px-4 relative">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-6 mb-12">
+      <div class="text-center sm:text-right reveal">
+        <span class="text-marigold font-extrabold">عروض محدودة</span>
+        <h2 class="font-display text-4xl sm:text-5xl text-cream mt-2">عروض الأسبوع 🔥</h2>
+      </div>
+      <div class="bg-cream/10 border-2 border-marigold rounded-2xl px-6 py-4 text-center">
+        <p class="text-marigold text-xs font-bold mb-2">العروض تنتهي خلال</p>
+        <div id="countdown" class="flex gap-3 font-display text-2xl text-cream">
+          <div class="text-center"><span id="cd-h">00</span><p class="text-[10px] text-cream/60 font-body">ساعة</p></div>:
+          <div class="text-center"><span id="cd-m">00</span><p class="text-[10px] text-cream/60 font-body">دقيقة</p></div>:
+          <div class="text-center"><span id="cd-s">00</span><p class="text-[10px] text-cream/60 font-body">ثانية</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="offersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </div>
+</section>
+
+<!-- ============ BEST SELLERS ============ -->
+<section id="bestsellers" class="py-20 bg-cream">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-10 reveal">
+      <span class="text-tomato font-extrabold">المفضلة عندكم</span>
+      <h2 class="font-display text-4xl sm:text-5xl text-teal mt-2">الأكثر مبيعًا</h2>
+    </div>
+
+    <!-- Filter pills -->
+    <div id="filterPills" class="flex flex-wrap justify-center gap-3 mb-12"></div>
+
+    <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-7"></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="py-20 bg-marigold/15">
+  <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="relative reveal order-2 lg:order-1">
+      <img src="https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?w=800&q=80&auto=format&fit=crop" alt="رفوف ماركت شهيب" class="rounded-3xl shadow-2xl w-full h-[340px] object-cover torn-edge">
+      <div class="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-xl p-5 max-w-[220px] border-2 border-tomato hidden sm:block">
+        <p class="font-display text-3xl text-tomato">+10</p>
+        <p class="text-sm font-bold text-teal">سنوات خبرة في خدمة أهالي المنزلة</p>
+      </div>
+    </div>
+    <div class="order-1 lg:order-2 text-center lg:text-right reveal">
+      <span class="text-tomato font-extrabold">من نحن</span>
+      <h2 class="font-display text-4xl sm:text-5xl text-teal mt-2 mb-5">ماركت شهيب... جارك اللي بتثق فيه</h2>
+      <p class="text-ink/80 text-lg leading-loose font-semibold">
+        من قلب ميدان المحطة بالمنزلة، بدأنا بحلم بسيط: نوفر لكل بيت أكل طازج وأسعار عادلة من غير ما تدور كتير.
+        النهاردة بقينا وجهة يومية لآلاف العائلات، بنختار كل صنف بإيدينا قبل ما يوصلك، وبنرحب بيك زي ما بترحب بضيف في بيتك.
+      </p>
+      <div class="grid grid-cols-2 gap-4 mt-8">
+        <div class="bg-white rounded-2xl p-4 shadow-md flex items-center gap-3">
+          <span class="text-2xl">✅</span><p class="font-bold text-teal text-sm">منتجات مفحوصة يوميًا</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-md flex items-center gap-3">
+          <span class="text-2xl">💰</span><p class="font-bold text-teal text-sm">أسعار منافسة دايمًا</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DELIVERY ============ -->
+<section id="delivery" class="py-20 bg-teal text-cream relative overflow-hidden">
+  <div class="absolute inset-0 awning-stripes opacity-[0.05]"></div>
+  <div class="max-w-7xl mx-auto px-4 relative">
+    <div class="text-center mb-14 reveal">
+      <span class="text-marigold font-extrabold">وعدنا ليك</span>
+      <h2 class="font-display text-4xl sm:text-5xl mt-2">توصيل سريع لباب بيتك</h2>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-8">
+      <div class="bg-cream/5 border border-cream/15 rounded-3xl p-8 text-center reveal">
+        <div class="w-16 h-16 mx-auto rounded-full bg-marigold flex items-center justify-center text-3xl mb-5">🛵</div>
+        <h3 class="font-display text-2xl mb-2">توصيل خلال 45 دقيقة</h3>
+        <p class="text-cream/70 text-sm">عربياتنا قريبة منك دايمًا، طلبك يوصلك ساخن وطازج زي ما طلبته.</p>
+      </div>
+      <div class="bg-cream/5 border border-cream/15 rounded-3xl p-8 text-center reveal">
+        <div class="w-16 h-16 mx-auto rounded-full bg-marigold flex items-center justify-center text-3xl mb-5">📦</div>
+        <h3 class="font-display text-2xl mb-2">تغليف آمن ونظيف</h3>
+        <p class="text-cream/70 text-sm">كل صنف بيتغلف لوحده عشان يوصلك بنفس الجودة اللي شفتها في المحل.</p>
+      </div>
+      <div class="bg-cream/5 border border-cream/15 rounded-3xl p-8 text-center reveal">
+        <div class="w-16 h-16 mx-auto rounded-full bg-marigold flex items-center justify-center text-3xl mb-5">↩️</div>
+        <h3 class="font-display text-2xl mb-2">ضمان الاستبدال</h3>
+        <p class="text-cream/70 text-sm">مش عاجبك الصنف؟ بنستبدله أو نرجع فلوسك من غير أي تعقيد.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials" class="py-20 bg-cream overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-12 reveal">
+      <span class="text-tomato font-extrabold">كلام الناس فينا</span>
+      <h2 class="font-display text-4xl sm:text-5xl text-teal mt-2">آراء عملائنا</h2>
+    </div>
+  </div>
+  <div class="relative">
+    <div id="testimonialTrack" class="flex gap-6 marquee-track w-max px-4"></div>
+  </div>
+</section>
+
+<!-- ============ WELCOME / TRUST STRIP ============ -->
+<section class="py-14 bg-marigold">
+  <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-center gap-6 text-center">
+    <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center text-4xl shadow-lg shrink-0">🤝</div>
+    <div>
+      <p class="font-display text-3xl text-teal">Welcome Market Shehaib</p>
+      <p class="text-ink/70 font-semibold">منورين ماركت شهيب — اشترِ أكثر ووفر أكثر</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="footer" class="bg-ink text-cream pt-16 pb-8 relative">
+  <div class="h-2 awning-stripes absolute top-0 inset-x-0"></div>
+  <div class="max-w-7xl mx-auto px-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div>
+      <span class="font-display text-3xl text-marigold">ماركت شهيب</span>
+      <p class="text-cream/60 text-sm mt-3 leading-loose">سوقك اليومي الموثوق في المنزلة. خضار وفاكهة، لحوم، ألبان وبقالة بأسعار تفرح القلب، وتوصيل سريع لباب بيتك.</p>
+      <div class="flex gap-3 mt-5">
+        <a href="#" class="w-10 h-10 rounded-full bg-cream/10 flex items-center justify-center hover:bg-tomato transition">📘</a>
+        <a href="#" class="w-10 h-10 rounded-full bg-cream/10 flex items-center justify-center hover:bg-tomato transition">📸</a>
+        <a href="https://wa.me/201503603200" class="w-10 h-10 rounded-full bg-cream/10 flex items-center justify-center hover:bg-tomato transition">💬</a>
+      </div>
+    </div>
+    <div>
+      <h4 class="font-extrabold text-marigold mb-4">روابط سريعة</h4>
+      <ul class="space-y-2 text-sm text-cream/70">
+        <li><a href="#categories" class="hover:text-marigold transition">الأقسام</a></li>
+        <li><a href="#offers" class="hover:text-marigold transition">عروض الأسبوع</a></li>
+        <li><a href="#bestsellers" class="hover:text-marigold transition">الأكثر مبيعًا</a></li>
+        <li><a href="#about" class="hover:text-marigold transition">من نحن</a></li>
+        <li><a href="#delivery" class="hover:text-marigold transition">التوصيل</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-extrabold text-marigold mb-4">تواصل معنا</h4>
+      <ul class="space-y-3 text-sm text-cream/70">
+        <li class="flex items-center gap-2">📍 المنزلة، ميدان المحطة</li>
+        <li class="flex items-center gap-2">☎️ <a href="tel:0503603200" class="hover:text-marigold">0503603200</a></li>
+        <li class="flex items-center gap-2">🕒 يوميًا من 8 صباحًا - 12 منتصف الليل</li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-extrabold text-marigold mb-4">طرق الدفع</h4>
+      <div class="flex flex-wrap gap-2">
+        <span class="bg-cream/10 rounded-lg px-3 py-2 text-xs font-bold">💵 كاش عند الاستلام</span>
+        <span class="bg-cream/10 rounded-lg px-3 py-2 text-xs font-bold">💳 فيزا / ماستركارد</span>
+        <span class="bg-cream/10 rounded-lg px-3 py-2 text-xs font-bold">📱 فودافون كاش</span>
+        <span class="bg-cream/10 rounded-lg px-3 py-2 text-xs font-bold">🏦 محفظة إلكترونية</span>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 mt-12 pt-6 border-t border-cream/10 text-center text-xs text-cream/50">
+    © 2026 ماركت شهيب — جميع الحقوق محفوظة
+  </div>
+</footer>
+
+<!-- ============ WHATSAPP FLOATING BUTTON ============ -->
+<a href="https://wa.me/201503603200" target="_blank" class="fixed bottom-6 left-6 z-40 w-16 h-16 rounded-full bg-[#25D366] flex items-center justify-center shadow-2xl pulse-ring hover:scale-110 transition">
+  <svg viewBox="0 0 32 32" class="w-9 h-9 fill-white"><path d="M16.04 3C9.37 3 3.96 8.41 3.96 15.08c0 2.27.63 4.39 1.72 6.21L3 29l7.9-2.59a12.04 12.04 0 0 0 5.14 1.16h.01c6.67 0 12.08-5.41 12.08-12.08C28.13 8.41 22.71 3 16.04 3zm0 21.8h-.01a9.7 9.7 0 0 1-4.95-1.36l-.35-.21-3.69 1.21 1.23-3.6-.23-.37a9.7 9.7 0 0 1-1.49-5.19c0-5.37 4.37-9.74 9.75-9.74 2.6 0 5.05 1.02 6.89 2.86a9.67 9.67 0 0 1 2.85 6.89c0 5.37-4.37 9.51-9.99 9.51zm5.34-7.28c-.29-.15-1.72-.85-1.99-.94-.27-.1-.46-.15-.66.15-.2.29-.76.94-.93 1.13-.17.2-.34.22-.63.07-.29-.15-1.23-.45-2.35-1.45-.87-.77-1.45-1.73-1.63-2.02-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.51-.07-.15-.66-1.59-.91-2.18-.24-.57-.48-.49-.66-.5h-.56c-.2 0-.51.07-.78.37-.27.29-1.02 1-1.02 2.43s1.05 2.82 1.19 3.01c.15.2 2.07 3.16 5.02 4.43.7.3 1.25.48 1.68.62.7.22 1.34.19 1.85.12.56-.08 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.27-.2-.56-.34z"/></svg>
+</a>
+
+<!-- ============ CART SIDEBAR ============ -->
+<div id="cartOverlay" class="hidden fixed inset-0 bg-black/50 z-50" onclick="closeCart()"></div>
+<aside id="cartSidebar" class="fixed top-0 left-0 h-full w-96 max-w-[90%] bg-cream z-50 -translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+  <div class="flex items-center justify-between p-5 border-b-4 border-marigold bg-teal text-cream">
+    <h3 class="font-display text-2xl">سلة المشتريات 🛒</h3>
+    <button onclick="closeCart()" class="p-2 rounded-full hover:bg-cream/10">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+  <div class="p-5 border-t-2 border-teal/10 bg-white">
+    <div class="flex justify-between font-bold text-ink/70 mb-1 text-sm">
+      <span>الإجمالي الفرعي</span><span id="cartSubtotal">0 جنيه</span>
+    </div>
+    <div class="flex justify-between font-bold text-ink/70 mb-3 text-sm">
+      <span>التوصيل</span><span>15 جنيه</span>
+    </div>
+    <div class="flex justify-between font-display text-2xl text-teal mb-4">
+      <span>الإجمالي</span><span id="cartTotal">0 جنيه</span>
+    </div>
+    <button onclick="checkout()" class="w-full bg-tomato hover:bg-tomato-dark text-white font-extrabold text-lg py-4 rounded-2xl transition shadow-lg shadow-tomato/30">إتمام الطلب</button>
+  </div>
+</aside>
+
+<!-- ============ QUICK VIEW MODAL ============ -->
+<div id="quickViewOverlay" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" onclick="if(event.target===this) closeQuickView()">
+  <div class="bg-cream rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl grid sm:grid-cols-2 relative max-h-[90vh] overflow-y-auto">
+    <button onclick="closeQuickView()" class="absolute top-4 left-4 z-10 w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-md">
+      <svg class="w-5 h-5 text-ink" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <img id="qvImage" src="" alt="" class="w-full h-64 sm:h-full object-cover">
+    <div class="p-7 flex flex-col">
+      <span id="qvCategory" class="text-tomato font-extrabold text-sm mb-1"></span>
+      <h3 id="qvName" class="font-display text-3xl text-teal mb-3"></h3>
+      <p id="qvDesc" class="text-ink/70 text-sm leading-loose mb-4"></p>
+      <div class="flex items-center gap-3 mb-6">
+        <span id="qvPrice" class="font-display text-3xl text-tomato"></span>
+        <span id="qvOldPrice" class="text-ink/40 line-through text-lg"></span>
+      </div>
+      <div class="flex items-center gap-3 mb-6">
+        <button onclick="qvQty=Math.max(1,qvQty-1); document.getElementById('qvQty').textContent=qvQty;" class="w-10 h-10 rounded-full bg-teal/10 text-teal font-bold text-xl hover:bg-teal/20">−</button>
+        <span id="qvQty" class="font-bold text-xl w-8 text-center">1</span>
+        <button onclick="qvQty++; document.getElementById('qvQty').textContent=qvQty;" class="w-10 h-10 rounded-full bg-teal/10 text-teal font-bold text-xl hover:bg-teal/20">+</button>
+      </div>
+      <button id="qvAddBtn" class="mt-auto bg-tomato hover:bg-tomato-dark text-white font-extrabold text-lg py-4 rounded-2xl transition shadow-lg shadow-tomato/30">أضف للسلة</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div id="toast" class="fixed bottom-6 right-6 z-[60] hidden">
+  <div class="bg-teal text-cream font-bold px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 border-2 border-marigold">
+    <span id="toastIcon" class="text-2xl">✅</span>
+    <span id="toastMsg">تمت الإضافة للسلة</span>
+  </div>
+</div>
+
+<!-- ============ CHECKOUT SUCCESS MODAL ============ -->
+<div id="successOverlay" class="hidden fixed inset-0 bg-black/60 z-[70] flex items-center justify-center p-4">
+  <div class="bg-cream rounded-3xl max-w-md w-full p-8 text-center shadow-2xl">
+    <div class="w-20 h-20 mx-auto rounded-full bg-teal flex items-center justify-center text-4xl mb-5">🎉</div>
+    <h3 class="font-display text-3xl text-teal mb-3">تم استلام طلبك بنجاح!</h3>
+    <p class="text-ink/70 mb-7">شكرًا لتسوقك من ماركت شهيب. هيوصلك اتصال خلال دقائق لتأكيد الطلب، والتوصيل خلال 45 دقيقة بإذن الله.</p>
+    <button onclick="document.getElementById('successOverlay').classList.add('hidden')" class="w-full bg-tomato hover:bg-tomato-dark text-white font-extrabold py-3.5 rounded-2xl transition">تمام، يسعدني</button>
+  </div>
+</div>
+
+<script>
+/* ===================== DATA ===================== */
+const categories = [
+  { id:'fruitveg', name:'خضار وفاكهة', icon:'🥦', img:'https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80&auto=format&fit=crop' },
+  { id:'meat',     name:'لحوم ودواجن', icon:'🍗', img:'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=400&q=80&auto=format&fit=crop' },
+  { id:'dairy',    name:'ألبان وأجبان', icon:'🧀', img:'https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400&q=80&auto=format&fit=crop' },
+  { id:'bakery',   name:'مخبوزات',     icon:'🍞', img:'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400&q=80&auto=format&fit=crop' },
+  { id:'grocery',  name:'بقالة',       icon:'🛒', img:'https://images.unsplash.com/photo-1606787366850-de6330128bfc?w=400&q=80&auto=format&fit=crop' },
+  { id:'drinks',   name:'مشروبات',     icon:'🥤', img:'https://images.unsplash.com/photo-1437418747212-8d9709afab22?w=400&q=80&auto=format&fit=crop' },
+];
+
+const products = [
+  { id:1, name:'طماطم بلدي طازجة', cat:'fruitveg', catName:'خضار وفاكهة', price:15, oldPrice:20, unit:'كيلو', img:'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=600&q=80&auto=format&fit=crop', desc:'طماطم بلدي مختارة يدويًا، حمراء طازجة ومثالية للسلطة والطبخ.', badge:'الأكثر مبيعًا' },
+  { id:2, name:'موز بلدي', cat:'fruitveg', catName:'خضار وفاكهة', price:25, oldPrice:null, unit:'كيلو', img:'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600&q=80&auto=format&fit=crop', desc:'موز طازج حلو المذاق، مصدر ممتاز للطاقة طول اليوم.', badge:null },
+  { id:3, name:'فراخ بيضاء طازجة', cat:'meat', catName:'لحوم ودواجن', price:85, oldPrice:100, unit:'كيلو', img:'https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=600&q=80&auto=format&fit=crop', desc:'فراخ طازجة يومية، مذبوحة ومجهزة بعناية فائقة.', badge:'عرض خاص' },
+  { id:4, name:'لحم بقري مفروم', cat:'meat', catName:'لحوم ودواجن', price:220, oldPrice:null, unit:'كيلو', img:'https://images.unsplash.com/photo-1551446591-142875a901a1?w=600&q=80&auto=format&fit=crop', desc:'لحم بقري طازج مفروم على الطلب، خالي من أي إضافات.', badge:null },
+  { id:5, name:'جبنة رومي قديمة', cat:'dairy', catName:'ألبان وأجبان', price:140, oldPrice:160, unit:'كيلو', img:'https://images.unsplash.com/photo-1452195100486-9cc805987862?w=600&q=80&auto=format&fit=crop', desc:'جبنة رومي حادة الطعم، معتقة بعناية لمذاق أصيل.', badge:'الأكثر مبيعًا' },
+  { id:6, name:'لبن جهينة كامل الدسم', cat:'dairy', catName:'ألبان وأجبان', price:35, oldPrice:null, unit:'لتر', img:'https://images.unsplash.com/photo-1563636619-e9143da7973b?w=600&q=80&auto=format&fit=crop', desc:'لبن طازج كامل الدسم، غني بالكالسيوم لكل العائلة.', badge:null },
+  { id:7, name:'عيش بلدي طازج', cat:'bakery', catName:'مخبوزات', price:5, oldPrice:null, unit:'رغيف', img:'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80&auto=format&fit=crop', desc:'عيش بلدي يخرج من الفرن طازج كل ساعتين.', badge:null },
+  { id:8, name:'كرواسون بالزبدة', cat:'bakery', catName:'مخبوزات', price:12, oldPrice:15, unit:'قطعة', img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80&auto=format&fit=crop', desc:'كرواسون فرنسي مقرمش بالزبدة الطازجة.', badge:null },
+  { id:9, name:'أرز أبيض مصري', cat:'grocery', catName:'بقالة', price:60, oldPrice:null, unit:'5 كيلو', img:'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600&q=80&auto=format&fit=crop', desc:'أرز مصري فاخر حبة كاملة، مثالي لكل الأطباق.', badge:null },
+  { id:10, name:'زيت عباد الشمس', cat:'grocery', catName:'بقالة', price:95, oldPrice:125, unit:'لتر', img:'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&q=80&auto=format&fit=crop', desc:'زيت طبخ نقي 100% من عباد الشمس.', badge:'عرض خاص' },
+  { id:11, name:'عصير فيمتو', cat:'drinks', catName:'مشروبات', price:18, oldPrice:null, unit:'1.5 لتر', img:'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=600&q=80&auto=format&fit=crop', desc:'عصير منعش بطعم الفواكه المفضل لدى الجميع.', badge:null },
+  { id:12, name:'مياه معدنية', cat:'drinks', catName:'مشروبات', price:10, oldPrice:null, unit:'كرتونة', img:'https://images.unsplash.com/photo-1564419320461-6870880221ad?w=600&q=80&auto=format&fit=crop', desc:'مياه معدنية نقية معبأة بمعايير صحية عالية.', badge:null },
+];
+
+const flashOffers = products.filter(p => p.oldPrice);
+
+const testimonials = [
+  { name:'أم محمد', text:'بضاعة طازجة كل مرة وفريق التوصيل محترم جدًا. بقيت مشترياتي الأسبوعية كلها من شهيب.', stars:5, avatar:'👩' },
+  { name:'كريم عادل', text:'الأسعار في متناول اليد والخضار دايمًا طازجة. اللي بيميزهم إنهم بيوصلوا بسرعة فعلاً.', stars:5, avatar:'👨' },
+  { name:'سارة حسن', text:'تطبيق سهل ومنتجات ممتازة. عجبني إني أقدر أعمل أوردر وأنا في الشغل ويوصل البيت بدري.', stars:4, avatar:'👩‍🦱' },
+  { name:'أحمد فتحي', text:'اللحمة والفراخ هناك من أحسن اللي جربتها في المنطقة. تعامل محترم وأسعار عادلة.', stars:5, avatar:'🧔' },
+];
+
+/* ===================== STATE ===================== */
+let cart = JSON.parse(localStorage.getItem('shehaib_cart') || '[]');
+let activeFilter = 'all';
+let qvProduct = null, qvQty = 1;
+
+/* ===================== RENDER: CATEGORIES ===================== */
+function renderCategories(){
+  const grid = document.getElementById('categoryGrid');
+  grid.innerHTML = categories.map((c,i) => `
+    <button onclick="filterByCategory('${c.id}')" class="reveal group relative rounded-3xl overflow-hidden h-40 sm:h-48 shadow-lg card-lift" style="transition-delay:${i*60}ms">
+      <img src="${c.img}" alt="${c.name}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent"></div>
+      <div class="absolute inset-0 flex flex-col items-center justify-end pb-4 text-cream">
+        <span class="text-3xl mb-1">${c.icon}</span>
+        <span class="font-extrabold text-sm sm:text-base">${c.name}</span>
+      </div>
+    </button>
+  `).join('');
+}
+
+/* ===================== RENDER: OFFERS ===================== */
+function renderOffers(){
+  const grid = document.getElementById('offersGrid');
+  grid.innerHTML = flashOffers.map((p,i) => {
+    const pct = Math.round((1 - p.price/p.oldPrice)*100);
+    return `
+    <div class="reveal bg-cream rounded-3xl overflow-hidden shadow-xl card-lift relative" style="transition-delay:${i*80}ms">
+      <span class="absolute top-3 right-3 z-10 bg-tomato text-white font-display text-sm px-3 py-1 price-tag">-${pct}%</span>
+      <img src="${p.img}" alt="${p.name}" class="w-full h-40 object-cover">
+      <div class="p-4">
+        <p class="text-xs text-tomato font-bold mb-1">${p.catName}</p>
+        <h4 class="font-extrabold text-teal mb-2 clamp-1">${p.name}</h4>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="font-display text-xl text-tomato">${p.price} ج</span>
+          <span class="text-ink/40 line-through text-sm">${p.oldPrice} ج</span>
+        </div>
+        <button onclick="addToCart(${p.id})" class="w-full bg-teal hover:bg-teal-dark text-cream font-bold py-2.5 rounded-xl transition text-sm">أضف للسلة</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ===================== RENDER: COUNTDOWN ===================== */
+function startCountdown(){
+  const end = Date.now() + (1000*60*60*26) + (1000*60*42); // ~26h42m demo countdown
+  function tick(){
+    let diff = end - Date.now();
+    if(diff < 0) diff = 0;
+    const h = Math.floor(diff/3600000), m = Math.floor((diff%3600000)/60000), s = Math.floor((diff%60000)/1000);
+    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+}
+
+/* ===================== RENDER: FILTER PILLS ===================== */
+function renderFilterPills(){
+  const wrap = document.getElementById('filterPills');
+  const all = [{id:'all', name:'الكل'}, ...categories];
+  wrap.innerHTML = all.map(c => `
+    <button onclick="filterByCategory('${c.id}')" data-filter="${c.id}"
+      class="filter-pill px-5 py-2 rounded-full font-bold text-sm border-2 transition ${activeFilter===c.id ? 'bg-tomato text-white border-tomato' : 'bg-white text-teal border-teal/15 hover:border-tomato'}">
+      ${c.icon ? c.icon+' ' : ''}${c.name}
+    </button>
+  `).join('');
+}
+
+function filterByCategory(catId){
+  activeFilter = catId;
+  renderFilterPills();
+  renderProducts();
+  document.getElementById('bestsellers').scrollIntoView({behavior:'smooth'});
+}
+
+/* ===================== RENDER: PRODUCTS ===================== */
+function renderProducts(){
+  const grid = document.getElementById('productsGrid');
+  const list = activeFilter === 'all' ? products : products.filter(p => p.cat === activeFilter);
+  if(list.length === 0){
+    grid.innerHTML = `<p class="col-span-full text-center text-ink/50 font-bold py-10">لا توجد منتجات في هذا القسم حاليًا</p>`;
+    return;
+  }
+  grid.innerHTML = list.map((p,i) => `
+    <div class="reveal bg-white rounded-3xl overflow-hidden shadow-md card-lift flex flex-col" style="transition-delay:${(i%4)*70}ms">
+      <div class="relative">
+        ${p.badge ? `<span class="absolute top-3 right-3 z-10 bg-marigold text-ink text-[11px] font-extrabold px-3 py-1 rounded-full">${p.badge}</span>` : ''}
+        ${p.oldPrice ? `<span class="absolute top-3 left-3 z-10 bg-tomato text-white text-[11px] font-extrabold px-3 py-1 rounded-full">خصم</span>` : ''}
+        <button onclick="openQuickView(${p.id})" class="block w-full h-36 sm:h-44 overflow-hidden">
+          <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover hover:scale-110 transition duration-500">
+        </button>
+      </div>
+      <div class="p-3.5 sm:p-4 flex flex-col flex-1">
+        <p class="text-[11px] text-tomato font-bold mb-1">${p.catName}</p>
+        <h4 class="font-extrabold text-teal text-sm sm:text-base mb-1 clamp-1">${p.name}</h4>
+        <p class="text-[11px] text-ink/50 mb-2">السعر لكل ${p.unit}</p>
+        <div class="flex items-center gap-2 mb-3 mt-auto">
+          <span class="font-display text-lg sm:text-xl text-tomato">${p.price} ج</span>
+          ${p.oldPrice ? `<span class="text-ink/40 line-through text-xs">${p.oldPrice} ج</span>` : ''}
+        </div>
+        <div class="flex gap-2">
+          <button onclick="addToCart(${p.id})" class="flex-1 bg-teal hover:bg-teal-dark text-cream font-bold py-2.5 rounded-xl transition text-xs sm:text-sm">أضف للسلة</button>
+          <button onclick="openQuickView(${p.id})" class="w-10 h-10 shrink-0 rounded-xl border-2 border-teal/15 hover:border-tomato flex items-center justify-center transition" aria-label="عرض سريع">
+            <svg class="w-4 h-4 text-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeReveals();
+}
+
+/* ===================== RENDER: TESTIMONIALS ===================== */
+function renderTestimonials(){
+  const track = document.getElementById('testimonialTrack');
+  const doubled = [...testimonials, ...testimonials];
+  track.innerHTML = doubled.map(t => `
+    <div class="w-80 shrink-0 bg-white rounded-3xl shadow-md p-6">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-3xl">${t.avatar}</span>
+        <div>
+          <p class="font-extrabold text-teal">${t.name}</p>
+          <p class="text-marigold text-sm">${'★'.repeat(t.stars)}${'☆'.repeat(5-t.stars)}</p>
+        </div>
+      </div>
+      <p class="text-ink/70 text-sm leading-relaxed">${t.text}</p>
+    </div>
+  `).join('');
+}
+
+/* ===================== CART ===================== */
+function saveCart(){ localStorage.setItem('shehaib_cart', JSON.stringify(cart)); }
+
+function addToCart(id, qty=1){
+  const p = products.find(x => x.id === id);
+  if(!p) return;
+  const existing = cart.find(x => x.id === id);
+  if(existing) existing.qty += qty;
+  else cart.push({ id:p.id, name:p.name, price:p.price, img:p.img, unit:p.unit, qty });
+  saveCart();
+  updateCartUI();
+  showToast(`تمت إضافة "${p.name}" للسلة`, '✅');
+  const btn = document.getElementById('cartCount');
+  btn.classList.remove('cart-bounce'); void btn.offsetWidth; btn.classList.add('cart-bounce');
+}
+
+function removeFromCart(id){
+  cart = cart.filter(x => x.id !== id);
+  saveCart(); updateCartUI();
+}
+
+function changeQty(id, delta){
+  const item = cart.find(x => x.id === id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0) return removeFromCart(id);
+  saveCart(); updateCartUI();
+}
+
+function updateCartUI(){
+  const count = cart.reduce((s,i) => s+i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+
+  const wrap = document.getElementById('cartItems');
+  if(cart.length === 0){
+    wrap.innerHTML = `<div class="text-center text-ink/40 py-16">
+      <p class="text-5xl mb-4">🛒</p>
+      <p class="font-bold">السلة فاضية لسه</p>
+    </div>`;
+  } else {
+    wrap.innerHTML = cart.map(item => `
+      <div class="flex gap-3 bg-white rounded-2xl p-3 shadow-sm items-center">
+        <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+        <div class="flex-1 min-w-0">
+          <p class="font-extrabold text-teal text-sm clamp-1">${item.name}</p>
+          <p class="text-xs text-ink/50 mb-1">${item.price} ج / ${item.unit}</p>
+          <div class="flex items-center gap-2">
+            <button onclick="changeQty(${item.id},-1)" class="w-7 h-7 rounded-full bg-teal/10 text-teal font-bold hover:bg-teal/20">−</button>
+            <span class="font-bold text-sm w-5 text-center">${item.qty}</span>
+            <button onclick="changeQty(${item.id},1)" class="w-7 h-7 rounded-full bg-teal/10 text-teal font-bold hover:bg-teal/20">+</button>
+          </div>
+        </div>
+        <div class="text-left shrink-0">
+          <p class="font-display text-tomato">${item.price*item.qty} ج</p>
+          <button onclick="removeFromCart(${item.id})" class="text-xs text-ink/40 hover:text-tomato mt-1">حذف</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  const subtotal = cart.reduce((s,i) => s + i.price*i.qty, 0);
+  const total = subtotal + (cart.length ? 15 : 0);
+  document.getElementById('cartSubtotal').textContent = subtotal + ' جنيه';
+  document.getElementById('cartTotal').textContent = total + ' جنيه';
+}
+
+function openCart(){
+  document.getElementById('cartOverlay').classList.remove('hidden');
+  document.getElementById('cartSidebar').classList.remove('-translate-x-full');
+}
+function closeCart(){
+  document.getElementById('cartOverlay').classList.add('hidden');
+  document.getElementById('cartSidebar').classList.add('-translate-x-full');
+}
+
+function checkout(){
+  if(cart.length === 0){ showToast('السلة فاضية، أضف منتجات الأول', '⚠️'); return; }
+  closeCart();
+  cart = []; saveCart(); updateCartUI();
+  document.getElementById('successOverlay').classList.remove('hidden');
+}
+
+/* ===================== QUICK VIEW ===================== */
+function openQuickView(id){
+  const p = products.find(x => x.id === id);
+  if(!p) return;
+  qvProduct = p; qvQty = 1;
+  document.getElementById('qvImage').src = p.img;
+  document.getElementById('qvImage').alt = p.name;
+  document.getElementById('qvCategory').textContent = p.catName;
+  document.getElementById('qvName').textContent = p.name;
+  document.getElementById('qvDesc').textContent = p.desc;
+  document.getElementById('qvPrice').textContent = p.price + ' ج';
+  document.getElementById('qvOldPrice').textContent = p.oldPrice ? p.oldPrice + ' ج' : '';
+  document.getElementById('qvQty').textContent = '1';
+  document.getElementById('qvAddBtn').onclick = () => { addToCart(p.id, qvQty); closeQuickView(); };
+  document.getElementById('quickViewOverlay').classList.remove('hidden');
+}
+function closeQuickView(){ document.getElementById('quickViewOverlay').classList.add('hidden'); }
+
+/* ===================== SEARCH ===================== */
+function performSearch(isMobile=false){
+  const input = document.getElementById(isMobile ? 'searchInputMobile' : 'searchInput');
+  const q = input.value.trim();
+  if(!q) return;
+  const results = products.filter(p => p.name.includes(q) || p.catName.includes(q));
+  const box = document.getElementById('searchResults');
+  if(!isMobile){
+    if(results.length === 0){
+      box.innerHTML = `<p class="text-center text-ink/50 py-6 text-sm">لا توجد نتائج لـ "${q}"</p>`;
+    } else {
+      box.innerHTML = results.map(p => `
+        <button onclick="openQuickView(${p.id}); document.getElementById('searchResults').classList.add('hidden');" class="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-marigold/10 transition text-right">
+          <img src="${p.img}" class="w-12 h-12 rounded-lg object-cover">
+          <div class="flex-1">
+            <p class="font-bold text-teal text-sm">${p.name}</p>
+            <p class="text-xs text-tomato">${p.price} ج</p>
+          </div>
+        </button>
+      `).join('');
+    }
+    box.classList.remove('hidden');
+  } else {
+    activeFilter = 'all';
+    document.getElementById('productsGrid').innerHTML = '';
+    renderFilterPills();
+    const grid = document.getElementById('productsGrid');
+    if(results.length === 0){ grid.innerHTML = `<p class="col-span-full text-center text-ink/50 font-bold py-10">لا توجد نتائج لـ "${q}"</p>`; }
+    else {
+      activeFilterCustomList(results);
+    }
+    document.getElementById('bestsellers').scrollIntoView({behavior:'smooth'});
+  }
+}
+function activeFilterCustomList(list){
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = list.map(p => `
+    <div class="bg-white rounded-3xl overflow-hidden shadow-md flex flex-col">
+      <img src="${p.img}" class="w-full h-36 sm:h-44 object-cover">
+      <div class="p-4">
+        <p class="text-[11px] text-tomato font-bold mb-1">${p.catName}</p>
+        <h4 class="font-extrabold text-teal text-sm mb-2">${p.name}</h4>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="font-display text-lg text-tomato">${p.price} ج</span>
+        </div>
+        <button onclick="addToCart(${p.id})" class="w-full bg-teal text-cream font-bold py-2.5 rounded-xl text-sm">أضف للسلة</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.addEventListener('click', (e) => {
+  const box = document.getElementById('searchResults');
+  const input = document.getElementById('searchInput');
+  if(box && !box.contains(e.target) && e.target !== input) box.classList.add('hidden');
+});
+document.getElementById('searchInput')?.addEventListener('keyup', (e) => { if(e.key === 'Enter') performSearch(); else performSearch(); });
+
+function toggleMobileSearch(){
+  document.getElementById('mobileSearchWrap').classList.toggle('hidden');
+}
+
+/* ===================== MOBILE MENU ===================== */
+function toggleMobileMenu(){
+  document.getElementById('mobileMenuOverlay').classList.toggle('hidden');
+  document.getElementById('mobileMenu').classList.toggle('translate-x-full');
+}
+
+/* ===================== TOAST ===================== */
+let toastTimer;
+function showToast(msg, icon='✅'){
+  const toast = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  document.getElementById('toastIcon').textContent = icon;
+  toast.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+}
+
+/* ===================== SCROLL REVEAL ===================== */
+function observeReveals(){
+  const els = document.querySelectorAll('.reveal:not(.in)');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(el => io.observe(el));
+}
+
+/* header shadow on scroll */
+window.addEventListener('scroll', () => {
+  const h = document.getElementById('siteHeader');
+  if(window.scrollY > 10) h.classList.add('shadow-lg'); else h.classList.remove('shadow-lg');
+});
+
+/* ===================== INIT ===================== */
+renderCategories();
+renderOffers();
+renderFilterPills();
+renderProducts();
+renderTestimonials();
+startCountdown();
+updateCartUI();
+observeReveals();
+</script>
+</body>
+</html>
